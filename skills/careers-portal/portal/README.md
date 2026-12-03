@@ -14,6 +14,8 @@ Open `index.html` through any local web server (for example `python3 -m http.ser
 | `config.js` | Backend URL and public key. Empty = demo mode |
 | `demo-data.js` | Sample settings and jobs for demo mode |
 | `supabase/schema.sql` | Tables, access rules and private CV storage for Lovable Cloud or Supabase |
+| `supabase/check-portal.sql` | The self-check the assistant runs after every build |
+| `supabase/functions/submit-application/` | Only when applications and CVs are kept in Notion: the server function that sends them there |
 
 ## Pages
 

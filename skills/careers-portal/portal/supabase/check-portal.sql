@@ -23,6 +23,9 @@ tbl as (
 bucket as (
   select * from storage.buckets where id = 'cvs'
 ),
+mode as (  -- 'notion' when applications and CVs are kept in Notion
+  select coalesce((select cv_storage from public.settings limit 1), 'lovable') as cv_storage
+),
 checks(ord, check_name, result, detail) as (
   select 1, 'Tables exist',
     case when (select count(*) from tbl) = 3 then 'PASS' else 'FAIL' end,
@@ -64,17 +67,22 @@ checks(ord, check_name, result, detail) as (
     case when has_column_privilege('anon', 'public.jobs', 'apply_email', 'SELECT') then 'jobs.apply_email can be read from the website: limit visitors to the public columns' else 'Not readable from the website' end
   union all
   select 8, 'CV bucket exists and is private',
-    case when not exists (select 1 from bucket) then 'FAIL'
+    case when (select cv_storage from mode) = 'notion' and not exists (select 1 from bucket) then 'SKIP'
+         when not exists (select 1 from bucket) then 'FAIL'
          when (select public from bucket) then 'FAIL' else 'PASS' end,
-    case when not exists (select 1 from bucket) then 'No bucket called cvs'
+    case when (select cv_storage from mode) = 'notion' and not exists (select 1 from bucket) then 'CVs are kept in Notion: run the Notion checklist in reference/notion-storage.md'
+         when not exists (select 1 from bucket) then 'No bucket called cvs'
          when (select public from bucket) then 'The cvs bucket is PUBLIC: anyone with a link can open CVs'
          else 'cvs is private' end
   union all
   select 9, 'CV size and file types are limited',
-    case when (select file_size_limit from bucket) between 1 and 10485760
+    case when (select cv_storage from mode) = 'notion' and not exists (select 1 from bucket) then 'SKIP'
+         when (select file_size_limit from bucket) between 1 and 10485760
           and (select allowed_mime_types from bucket) is not null then 'PASS' else 'WARN' end,
+    case when (select cv_storage from mode) = 'notion' and not exists (select 1 from bucket)
+         then 'Size and type are checked by the submit-application function (5 MB; PDF or Word)' else
     'Limit: ' || coalesce((select (file_size_limit / 1048576)::text || ' MB' from bucket), 'none') ||
-    ', types: ' || coalesce((select array_to_string(allowed_mime_types, ', ') from bucket), 'any')
+    ', types: ' || coalesce((select array_to_string(allowed_mime_types, ', ') from bucket), 'any') end
   union all
   select 10, 'Visitors cannot open, list or delete CVs',
     case when exists (select 1 from pub where schemaname = 'storage' and tablename = 'objects'
@@ -103,7 +111,13 @@ checks(ord, check_name, result, detail) as (
     coalesce((select string_agg(title, ', ') from public.jobs where status = 'open' and closes_on < current_date),
              'None. (They are hidden from the website anyway; offer to close them.)')
   union all
-  select 14, 'Applications older than the retention period',
+  select 14, 'Where applications and CVs are kept',
+    case when (select cv_storage from mode) = 'notion' then 'WARN' else 'PASS' end,
+    case when (select cv_storage from mode) = 'notion'
+         then 'Notion. This check cannot see Notion: also run the Notion checklist (database not published, CV required, connection limited to it)'
+         else 'Lovable Cloud (private cvs bucket)' end
+  union all
+  select 15, 'Applications older than the retention period',
     case when exists (select 1 from public.applications a, public.settings s
                       where a.created_at < now() - make_interval(days => s.retention_days)) then 'WARN' else 'PASS' end,
     (select count(*) from public.applications a, public.settings s

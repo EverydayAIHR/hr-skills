@@ -64,6 +64,13 @@ An assistant can't look at a database and see a leak. So after every build, and 
 | "We've filled the accountant role" | The job is closed (kept for your records) and the assistant offers to draft replies to the other applicants |
 | "Who applied for the driver role?" | A list with names, dates and secure CV links. Nothing is changed |
 
+### Where applications and CVs live
+
+| Option | You need |
+|---|---|
+| Your Lovable Cloud, in a private folder (default) | Nothing extra |
+| Your Notion: each application is a row on a board, CV attached, and your assistant reviews them through the Notion connector | A Notion workspace (the free plan works for CVs up to 5 MB) |
+
 ### How applications reach you
 
 | Option | Cost | You need |

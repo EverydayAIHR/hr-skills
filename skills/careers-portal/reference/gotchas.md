@@ -23,6 +23,15 @@ Read this when something doesn't work, or before you change the portal or the da
 - **Upload first, then save the application.** The website can't delete anything, so if saving fails after an upload, the file is left behind. The daily clean-up removes it. The other order would leave an application with no CV.
 - **The CV path is checked.** The application must point to `{job_id}/{application_id}/cv.{ext}`, matching the uploaded file. If you change the folder layout, change the policy, the portal and `check-portal.sql` together.
 
+## Notion storage
+
+- **Publishing a Notion page publishes everything under it.** Keep the Applications database in a private page that is never published, and check every parent page.
+- **Give the portal's Notion connection the Applications database only,** not the workspace or a parent page.
+- **The Notion key goes into Lovable's secrets form, never the chat.** If a user pastes it into chat, tell them to regenerate it in Notion.
+- **Don't rename the database's properties.** The server function writes to them by name.
+- **Free storage is shared.** 512 MB covers the whole workspace, so old applications must be deleted on schedule or uploads stop.
+- **The server function is the only way in.** Don't give the browser the Notion key, and don't add a "fallback" that stores CVs in a public place when Notion fails.
+
 ## Email
 
 - **Resend without a verified domain only reaches the account owner.** It looks like it works in testing (you get the email), then candidates' applications to other inboxes fail. Use Gmail or review in chat until a domain is verified.

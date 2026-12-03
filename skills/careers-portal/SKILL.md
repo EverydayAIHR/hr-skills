@@ -25,6 +25,7 @@ Paths are from this skill's folder. If you're reading this from a link and can't
 | After every build and before publishing: the self-check | `portal/supabase/check-portal.sql` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/portal/supabase/check-portal.sql |
 | Explaining the tables and storage | `reference/data-model.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/reference/data-model.md |
 | Choosing how applications reach the inbox (Step 3, 5) | `reference/email-options.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/reference/email-options.md |
+| The user wants applications and CVs kept in their Notion (Step 3) | `reference/notion-storage.md`, plus `portal/supabase/functions/submit-application/index.ts` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/reference/notion-storage.md, https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/portal/supabase/functions/submit-application/index.ts |
 | After launch: post, edit, close, review applicants | `reference/everyday-tasks.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/reference/everyday-tasks.md |
 | The user has Replit, Base44 or Bolt instead | `reference/other-builders.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/reference/other-builders.md |
 | Something doesn't work, or before changing the portal or rules | `reference/gotchas.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/reference/gotchas.md |
@@ -93,12 +94,14 @@ Read `reference/email-options.md` and offer the options in this order:
 
 Record the choice. It decides part of the build brief.
 
+**Where applications and CVs are kept.** Default: Lovable Cloud's private storage, with nothing to set up. If the user already uses Notion (ask: "Do you use Notion?"), offer the second option: each application becomes a row in an Applications database in their Notion, with the CV attached, reviewed on a Notion board or through the Notion connector. Follow `reference/notion-storage.md`. Don't offer Notion to someone who doesn't use it already.
+
 ## Step 4: Build the portal
 
 1. Fill in `reference/build-brief.md` with the details from Step 2 and the email choice from Step 3.
 2. Show the user a short summary of what will be built, and say it uses their Lovable credits. Ask for a yes.
 3. Create a new Lovable project with the filled-in brief, followed by the **full text** of `portal/index.html`, `portal/styles.css`, `portal/app.js` and `portal/supabase/schema.sql` (one after another, each under its file name). Don't summarise them. If the message would be too long for the tool, send the brief first, then the files in a second message. Without the connector, give the user the brief and the raw links to paste into Lovable.
-4. When the build is finished, run **the self-check**: the whole of `portal/supabase/check-portal.sql` with the database tool (Lovable: `query_database`). It only reads. Show the user every row in plain words.
+4. When the build is finished, run **the self-check**. If applications are kept in Notion, also run the Notion checklist in `reference/notion-storage.md`. The self-check: the whole of `portal/supabase/check-portal.sql` with the database tool (Lovable: `query_database`). It only reads. Show the user every row in plain words.
 5. Any **FAIL** means candidates' data could be exposed: ask Lovable to fix exactly that rule, then run the self-check again. Don't publish until every row is PASS or a WARN the user has accepted.
 6. Share the preview link and ask the user to try the apply form with a test CV.
 

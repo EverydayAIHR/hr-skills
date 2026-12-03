@@ -8,6 +8,7 @@ Fill in the `{placeholders}` from Step 2 and the email choice from Step 3, then 
 - https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/portal/styles.css
 - https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/portal/app.js
 - https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/portal/supabase/schema.sql
+- Only if applications go to Notion: https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/careers-portal/portal/supabase/functions/submit-application/index.ts
 
 ```
 Build a careers portal for {company_name}. Use Lovable Cloud for the
@@ -65,6 +66,15 @@ SEED
 - Insert the settings row with the values above.
 - Insert one sample job with status 'draft' so the layout can be
   checked. Do not publish it.
+
+STORAGE (keep one)
+- Lovable Cloud (default): as above, CVs in the private "cvs" bucket.
+- Notion: set settings.cv_storage = 'notion'. Do not create the "cvs"
+  bucket. Deploy the edge function submit-application from the file
+  below, unchanged; it reads the secrets NOTION_API_KEY and
+  NOTION_DATABASE_ID, which I will add myself in the secrets form. The
+  apply form posts to it (the reference app.js already does this when
+  cv_storage is 'notion').
 
 EMAIL (keep one)
 - Gmail: use the Gmail connector. On each new application, email the

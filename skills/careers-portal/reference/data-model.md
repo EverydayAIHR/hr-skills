@@ -24,6 +24,7 @@ This model is for **one company per portal**. Each company builds its own copy.
 | logo_url | text | Optional; initials are shown if empty |
 | website_url | text | Optional |
 | highlights | json | Optional list of up to three `{title, text}` points for "Working at…". Only what the user supplied |
+| cv_storage | text | `lovable` (default) or `notion`. With `notion`, applications and CVs go to the company's Notion instead; see `notion-storage.md` |
 | notify_mode | text | `gmail`, `chat_only`, `lovable_emails` or `resend` |
 
 ### `jobs`

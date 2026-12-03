@@ -18,6 +18,8 @@ create table if not exists public.settings (
   logo_url        text,
   website_url     text,
   highlights      jsonb not null default '[]'::jsonb,   -- [{ "title": "...", "text": "..." }]
+  cv_storage      text not null default 'lovable'      -- where applications and CVs live
+                  check (cv_storage in ('lovable', 'notion')),
   notify_mode     text not null default 'chat_only'
                   check (notify_mode in ('gmail', 'chat_only', 'lovable_emails', 'resend')),
   updated_at      timestamptz not null default now()
@@ -114,7 +116,7 @@ grant select (id, slug, title, department, location, work_mode, employment_type,
   on public.jobs to anon;
 revoke select on public.settings from anon;
 grant select (company_name, tagline, hero_headline, about, careers_email, privacy_contact, retention_days,
-              show_pay, brand_primary, logo_url, website_url, highlights)
+              show_pay, brand_primary, logo_url, website_url, highlights, cv_storage)
   on public.settings to anon;
 
 -- ---------- CV storage ----------

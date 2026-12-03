@@ -35,6 +35,8 @@ Find the job by title, show the current and new values side by side, ask for yes
 
 ## Review applicants
 
+If applications are kept in Notion (`settings.cv_storage = 'notion'`), use the Notion connector on the Applications database instead; see `notion-storage.md`.
+
 Read-only, so no yes is needed:
 
 - "Who applied for the driver role?" → list name, date, status and a signed CV link for each.

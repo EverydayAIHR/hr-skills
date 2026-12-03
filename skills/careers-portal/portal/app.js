@@ -86,7 +86,7 @@
     await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
     state.sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
     const [s, j] = await Promise.all([
-      state.sb.from("settings").select("company_name,tagline,hero_headline,about,careers_email,privacy_contact,retention_days,show_pay,brand_primary,logo_url,website_url,highlights").limit(1).maybeSingle(),
+      state.sb.from("settings").select("company_name,tagline,hero_headline,about,careers_email,privacy_contact,retention_days,show_pay,brand_primary,logo_url,website_url,highlights,cv_storage").limit(1).maybeSingle(),
       state.sb.from("jobs").select("id,slug,title,department,location,work_mode,employment_type,summary,description,requirements,pay_text,closes_on,status").eq("status", "open").order("created_at", { ascending: false })
     ]);
     if (s.error) throw s.error;
@@ -327,6 +327,19 @@
     if (!LIVE) { await new Promise(r => setTimeout(r, 900)); return; }
     const id = crypto.randomUUID();
     const ext = file.name.split(".").pop().toLowerCase();
+    if (state.settings.cv_storage === "notion") {
+      // Applications and CVs go to the company's Notion through a server
+      // function that holds the Notion key. Nothing is stored in Lovable Cloud.
+      const body = new FormData();
+      body.append("job_id", job.id);
+      body.append("application_id", id);
+      Object.entries(fields).forEach(([k, v]) => body.append(k, v));
+      body.append("consent_text", CONSENT_TEXT(state.settings));
+      body.append("cv", file, file.name);
+      const res = await state.sb.functions.invoke("submit-application", { body });
+      if (res.error) throw res.error;
+      return;
+    }
     const path = `${job.id}/${id}/cv.${ext}`;
     const up = await state.sb.storage.from("cvs").upload(path, file, { contentType: file.type || undefined, upsert: false });
     if (up.error) throw up.error;
