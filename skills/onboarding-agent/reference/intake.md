@@ -12,6 +12,7 @@ Read what the user already gave you before asking. Ask for everything that is st
 | Manager (name and role) | Dev Lead, Tomás | Ask. Use "the manager" until you have it. |
 | Country of employment | Singapore | Ask. Legal and payroll steps depend on it. |
 | Work mode | on site, remote, hybrid | Assume on site and say so. |
+| Role type | office, front-line or shift, sales, developer, support, first-time manager | Infer from the job title and say so. It picks the adjustments in `master-checklist.md`. |
 | Work email, once it exists | priya@acme.example | Only needed for a tracker or to send drafts. |
 
 ## About the company

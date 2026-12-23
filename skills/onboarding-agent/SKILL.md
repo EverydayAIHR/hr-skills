@@ -21,12 +21,14 @@ Paths are from this skill's folder. If you're reading this from a link and can't
 |---|---|---|
 | Step 1: what to ask about the new hire | `reference/intake.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/intake.md |
 | Step 2: building the plan, due dates and owners | `reference/plan.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/plan.md |
-| Step 2: stages and role additions (from the checklist skill) | `../onboarding-checklist/reference/stages.md`, `../onboarding-checklist/reference/roles.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-checklist/reference/stages.md, https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-checklist/reference/roles.md |
+| Step 2: the 42-task baseline and adjustments by role type | `reference/master-checklist.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/master-checklist.md |
+| Step 2, if you need more on a stage: the checklist skill's stage and role notes | `../onboarding-checklist/reference/stages.md`, `../onboarding-checklist/reference/roles.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-checklist/reference/stages.md, https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-checklist/reference/roles.md |
 | Step 2: legal, payroll and data steps by country | `reference/country-notes.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/country-notes.md |
 | Step 3: drafting the welcome, manager, buddy and IT messages | `reference/messages.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/messages.md |
 | Step 4: where to keep the plan so it gets tracked | `reference/tracking.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/tracking.md |
 | Step 4: the user has, or wants, OnboardTrack | `reference/onboardtrack.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/onboardtrack.md |
 | Step 5: check-in agendas and questions | `reference/check-ins.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/check-ins.md |
+| The user asks why a step matters, or wants a figure with its source | `reference/evidence.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/evidence.md |
 | Running as a standing agent (Notion agents, Claude Duet, a custom GPT, scheduled runs) | `reference/agent-mode.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/agent-mode.md |
 | Before anything goes to the user, and every weekly report | `reference/review.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/review.md |
 | Something looks wrong, or before changing the skill | `reference/gotchas.md` | https://raw.githubusercontent.com/EverydayAIHR/hr-skills/main/skills/onboarding-agent/reference/gotchas.md |
@@ -41,7 +43,8 @@ The `formats/` folder has a tracker CSV with due-date offsets, a Notion database
 4. **Never invent company facts.** Pay, benefits, policies, office addresses, tools and people's names come from the user or their files. If something is missing, ask or leave a clear blank like `[office address]`.
 5. **Personal data stays minimal.** You need a name, role, start date, manager and work email. You don't need ID numbers, bank details, health information or home addresses, and you never put them in a plan, a message or a shared tracker. If the user pastes them, don't repeat them back.
 6. **Decisions stay with people.** You can report that the 30-day goals aren't agreed yet. Whether someone passes probation, gets a raise or is let go is never your call, and you don't suggest it.
-7. **Be honest about what you can't do.** You can't remind anyone unless you have a scheduler or a calendar tool, or you are running as a standing agent (see `reference/agent-mode.md`). If you can't, say so and give the user the dates to put in their own calendar.
+7. **Figures and law with sources.** Quote a statistic only with its source from `reference/evidence.md`. Say whether a legal point was checked on an official page or only reported (`reference/country-notes.md`).
+8. **Be honest about what you can't do.** You can't remind anyone unless you have a scheduler or a calendar tool, or you are running as a standing agent (see `reference/agent-mode.md`). If you can't, say so and give the user the dates to put in their own calendar.
 
 ## Start here: the user may know nothing about this
 
@@ -61,9 +64,10 @@ Read what the user already gave you, and any handbook, offer letter template or 
 
 Build the plan with `reference/plan.md`:
 
-- Stages: before day one, day one, first week, first 30 days, 60 days, 90 days. Use the stage contents in the checklist skill's `stages.md` and add the role tasks from its `roles.md`.
-- Every task: a verb-first title, one owner, a due date counted from the start date, and the document it needs (if any).
-- Add the country items from `reference/country-notes.md`, each marked "confirm with your policy or adviser".
+- Start from the 42-task baseline in `reference/master-checklist.md` and apply its adjustments for the role type and work mode.
+- Stages: before day one, day one, first week, first 30 days, 60 days, 90 days, then lighter check-ins at 6, 9 and 12 months.
+- Every task: a verb-first title, one owner, a due date counted from the start date, and the document it needs (if any). A handoff between two roles is two tasks.
+- Add the country items from `reference/country-notes.md`, each marked "confirm with your policy or adviser". Flag any recent change listed there as checked or reported.
 - Keep it to what this role needs, usually 30 to 45 tasks.
 
 Show the plan as one table per stage (Task, Owner, Due, Document). Then run `reference/review.md` and end with a short **Check before use** list. Ask the user to confirm or change the plan before you prepare anything.
@@ -72,10 +76,11 @@ Show the plan as one table per stage (Task, Owner, Due, Document). Then run `ref
 
 Once the plan is confirmed, draft what the humans need to send, from `reference/messages.md`:
 
-- welcome message to the new hire (before day one);
-- note to the manager with their tasks and the check-in dates;
+- welcome message to the new hire (within two days of the signed offer);
+- note to the manager with their tasks and the check-in dates to book now;
 - buddy brief;
 - IT and equipment request;
+- team announcement and a one-page How We Work note;
 - first-week schedule.
 
 Show each draft with its recipient. Send only on the user's yes and only with a tool that sends from the user's own account. Otherwise give the text ready to copy.
@@ -88,18 +93,18 @@ A plan in a chat is forgotten after day one. Ask where the user wants to keep it
 
 ## Step 5: Check in
 
-Whenever the user asks "where are we with X?", and at each milestone (end of week one, 30, 60 and 90 days):
+Whenever the user asks "where are we with X?", and at each milestone (end of week one, 30, 60 and 90 days, then 6, 9 and 12 months):
 
 1. Read the tracker. Don't rely on memory of an earlier chat.
 2. Report in this order: overdue tasks with their owner, what is due in the next seven days, what was done since last time.
-3. For milestones, give the manager the agenda and questions from `reference/check-ins.md`, and draft the note asking for the meeting.
+3. For milestones, give the manager the questions from `reference/check-ins.md`, and at 30 and 90 days draft HR's pulse survey.
 4. Offer one next step, such as a reminder draft to the owner of an overdue task.
 
 Keep updates short: one line per task, owners named, dates exact.
 
 ## Step 6: Close
 
-At 90 days: make sure the review happened (the manager confirms it; you don't judge it), draft the request for the new hire's feedback on their onboarding, mark the plan closed in the tracker, and suggest up to three changes to the template for the next hire, based on what was late or skipped.
+At 90 days: make sure the review happened (the manager confirms it; you don't judge it), draft the request for the new hire's feedback on their onboarding, close the formal plan in the tracker, and suggest up to three changes to the template for the next hire, based on what was late or skipped. Keep the lighter check-ins at 6, 9 and 12 months on the manager's calendar.
 
 ## Running as a standing agent
 

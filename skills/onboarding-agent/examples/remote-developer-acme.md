@@ -48,11 +48,12 @@ Acme Inc. and everyone in it are fictional. The country items are placeholders t
 | 30-day check-in | Tomás | Wed 1 Apr | |
 | Join the on-call rota as a shadow, if your team has one | Priya | Thu 16 Apr | |
 | 60-day check-in | Tomás | Fri 1 May | |
-| 90-day review against goals | Tomás | Fri 29 May | |
-| Ask Priya for feedback on onboarding | HR | Fri 29 May | |
+| 90-day review against goals | Tomás | Mon 1 Jun | |
+| Ask Priya for feedback on onboarding | HR | Mon 1 Jun | |
 
 **Check before use**
-- Weekend due dates moved to the Friday before. 1 May may be a public holiday where you are; move it if so.
+- Weekend dates moved: earlier for tasks before day one, to the next working day after it. 1 May may be a public holiday where you are; move it if so.
+- Lighter check-ins at 6, 9 and 12 months to add after day 90.
 - Assumed no probation review. Tell me its date if Acme has one.
 - Contract, right to work, CPF and training items depend on your own policy; confirm each.
 

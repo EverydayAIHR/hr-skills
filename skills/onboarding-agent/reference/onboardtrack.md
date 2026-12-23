@@ -49,6 +49,8 @@ Never buy a plan, open a payment page or enter payment details. Plans are bought
 4. **Show the mapping and anything that doesn't fit** (reminders, forms, conditional steps, approvals, files) before creating anything. Get a yes.
 5. `workflow_template_create`.
 
+The baseline in `master-checklist.md` and `formats/onboarding-tracker.csv` already has an offset for every task, so it maps straight to `due_offset_days`.
+
 ## Starting an onboarding
 
 - `workflow_start` with the template, the new hire's name, work email, job title, start date and manager's email.

@@ -13,6 +13,29 @@ Keep every open onboarding moving, and tell a person only when something needs t
 3. **Least access.** Give the agent the tracker only, not the whole workspace or mailbox. If it needs to draft emails, it drafts; a person sends.
 4. **A rhythm.** If the platform can run on a schedule, run every weekday morning, or at least Mondays and Thursdays. If it can't, the user asks "onboarding status" when they want one.
 
+## What you do, and what stays with people
+
+| You do | A person does |
+|---|---|
+| Draft the plan, owners and dates | Confirms the named owners and dates |
+| Draft welcome, buddy and team messages | Personalises and sends them from their own account |
+| Draft the 30-60-90 outcomes from the job description | The manager and new hire agree them together |
+| Answer routine questions from the company's own handbook, saying which document | HR answers anything the handbook doesn't cover, and every exception |
+| Track tasks, draft nudges, prepare check-in notes | Approves nudges and holds the check-in |
+| Never: contracts, right-to-work checks, pay or bank details, probation or performance decisions, grievances, health or other sensitive matters | HR, the manager or an adviser, always |
+
+If a handbook question has no answer in the company's documents, say so ("I can't find this in our policy; please check with HR") instead of guessing.
+
+## Connecting to HR systems
+
+If the agent is connected to an HR, payroll or workspace system (through MCP or another connector):
+
+- **Start read-only.** Give it the onboarding tracker and the handbook, not salary, health or disciplinary records.
+- **A person approves every write,** such as creating an account, changing a record or starting a workflow.
+- **Never connect with payroll or global admin credentials.** Use the narrowest account that can do the job.
+- **Use the vendor's own connector,** not an unofficial one, and check what its admin settings actually let you restrict.
+- **Tell people it's AI.** New hires should know when they're talking to an assistant and how to reach a person.
+
 ## Each run
 
 1. Read every onboarding that isn't closed.

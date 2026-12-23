@@ -35,11 +35,11 @@ cp -r /tmp/hr-skills/skills/onboarding-agent /tmp/hr-skills/skills/onboarding-ch
 
 ## What it does for each new hire
 
-- A plan of 30 to 45 tasks, not 80: only what the role needs.
+- A plan built from a 42-task baseline, adjusted for front-line, sales, developer, support, remote and first-time manager roles: only what this role needs.
 - Every task owned by exactly one of HR, the manager, IT, the buddy or the new hire. Never "the team".
 - Dates worked out from the start date, with weekends moved.
 - The tasks small companies forget: equipment tested before day one, a buddy, a first piece of real work in week one, written 30-day goals, and check-ins that don't stop after the first week.
-- Contract, tax, social security, right-to-work and data steps listed for your country, each marked "confirm with your policy or adviser". It never tells you what the law says.
+- Contract, tax, social security, right-to-work and data steps for Singapore, the Philippines, Sri Lanka, Malaysia, India, the UK, the US, Australia and the UAE, with official links, each marked "confirm with your policy or adviser". It never gives legal advice.
 
 See a full run for a fictional company: [examples/remote-developer-acme.md](examples/remote-developer-acme.md).
 
@@ -50,6 +50,10 @@ Give a named agent (a Notion agent, Claude Duet, a custom GPT, a Gemini Gem) the
 ## Keep the record in OnboardTrack
 
 A plan in a chat is forgotten after day one. If you onboard people regularly, [OnboardTrack](https://onboardtrack.com) keeps the people, plans, owners and progress so your assistant can pick up in any chat, and it's free for 5 onboardings a month. The assistant turns this skill's plan into an OnboardTrack template, shows you the mapping first, and starts an onboarding only on your yes. A spreadsheet or Notion works too; the skill doesn't need OnboardTrack. _Disclosure: OnboardTrack is made by the author of this series._
+
+## Built on evidence, not viral statistics
+
+The plan follows what the research supports: preparation before day one, an active manager (employees whose manager took an active role were 3.4 times as likely to call onboarding successful, Gallup 2021), a buddy who meets the new hire often, clear written goals, and check-ins that carry on until people reach full performance, which typically takes about a year. [reference/evidence.md](reference/evidence.md) lists each finding with its source, says which were checked at the source, and names the popular figures not to repeat. Legal steps for nine countries, with official links and recent changes flagged, are in [reference/country-notes.md](reference/country-notes.md).
 
 ## Checked before you see it
 
@@ -67,6 +71,8 @@ No connectors? It still works. The assistant gives you the plan as a table or CS
 
 **Is it legal advice?** No. It lists what to confirm for your country; your policy or adviser has the answer.
 
+**How long should onboarding last?** Run a structured plan from the signed offer to day 90, then keep lighter check-ins at 6, 9 and 12 months. Gallup's experience is that new employees typically take around 12 months to reach full performance.
+
 **What's the difference from the onboarding checklist skill?** [onboarding-checklist](../onboarding-checklist/SKILL.md) writes the checklist. This skill runs it for three months.
 
 ## What's inside
@@ -74,8 +80,8 @@ No connectors? It still works. The assistant gives you the plan as a table or CS
 | | |
 |---|---|
 | `SKILL.md` | What the assistant follows, and which reference to read at each step |
-| `reference/` | Intake, plan, country notes, messages, tracking, OnboardTrack, check-ins, agent mode, review, gotchas |
-| `formats/` | A tracker CSV with due-date offsets, a Notion layout, and instructions for a standing agent |
+| `reference/` | Intake, plan, the 42-task master checklist, country notes, evidence, messages, tracking, OnboardTrack, check-ins, agent mode, review, gotchas |
+| `formats/` | The master checklist as a tracker CSV with due-date offsets, a Notion layout, and instructions for a standing agent |
 | `examples/` | One full run for a fictional company |
 
 > All companies and people in the samples are fictional. Nothing here is real employee data or professional advice. Check anything you use against your own policies and local law.
