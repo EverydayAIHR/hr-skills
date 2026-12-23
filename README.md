@@ -1,6 +1,6 @@
 # hr-skills
 
-**Your AI assistant, now doing real HR work.** Skills from the **Everyday AI in HR** YouTube series (@EverydayAIHR) that give the assistant you already use something it can't do on its own: build your company a careers portal you run by chatting, turn review files into a 9-box talent matrix, or draft an onboarding checklist for any role. Written for Claude, ChatGPT and other assistants.
+**Your AI assistant, now doing real HR work.** Skills from the **Everyday AI in HR** YouTube series (@EverydayAIHR) that give the assistant you already use something it can't do on its own: build your company a careers portal you run by chatting, turn review files into a 9-box talent matrix, draft an onboarding checklist for any role, or run a new hire's onboarding as an agent. Written for Claude, ChatGPT and other assistants.
 
 ![A careers portal built with the careers-portal skill: the open-roles page on a laptop and a job page on a phone](docs/careers-portal.png)
 
@@ -29,6 +29,7 @@ cp -r /tmp/hr-skills/skills/careers-portal ~/.claude/skills/
 | 🧭 | [careers-portal](skills/careers-portal/SKILL.md) | Build a branded careers portal (open roles, job pages, CV upload with consent), check it's safe, then post, edit and close jobs and review applicants from chat | 2, coming soon |
 | 🔲 | [nine-box-talent-matrix](skills/nine-box-talent-matrix/SKILL.md) | Place a team on a 9-box grid from annual reviews and a potential assessment, with every placement shown and checkable | [1](episodes/01-nine-box-talent-matrix) |
 | ✅ | [onboarding-checklist](skills/onboarding-checklist/SKILL.md) | Generate an employee onboarding checklist for any role, from before day one to the 90-day review, with one owner per task and legal steps flagged for you to check | coming soon |
+| 🤝 | [onboarding-agent](skills/onboarding-agent/README.md) | Run a new hire's onboarding end to end: plan with owners and dates, draft the welcome, manager, buddy and IT messages, track what's open and prepare the 30, 60 and 90 day check-ins. Works as an always-on agent too | coming soon |
 
 ## The careers portal
 
@@ -101,6 +102,7 @@ Results vary between assistants and runs. HR judgement stays with you, because y
 | `skills/careers-portal/portal/` | The finished portal, its database rules and the self-check |
 | `skills/nine-box-talent-matrix/formats/` | Blank review and assessment forms and an interactive 9-box grid |
 | `skills/onboarding-checklist/formats/` | A blank CSV onboarding tracker and a finished example checklist |
+| `skills/onboarding-agent/formats/` | A tracker with due-date offsets, a Notion layout and instructions for a standing onboarding agent |
 | `episodes/` | Material from each video |
 | `.claude-plugin/` | Lets Claude install the repo as a plugin |
 
